@@ -21,7 +21,7 @@ The [compact mark](../assets/images/brand/compact-mark.svg) is the masthead and 
 
 ## Local palette and contrast
 
-The [site stylesheet](../assets/css/site.css) retains the source accent, ink and gray. Paper (`#fbfaf5`), section surface (`#eeefe7`), dark link (`#006a4b`), muted text (`#52615b`), divider (`#cbcec3`) and cover emphasis (`#b6e4cc`) are local adaptations. Navigation inherits its section's text color. Georgia headings, system sans body type and monospace labels require no hosted font. The browser theme and card titles use the logo's deep blue `#082832`.
+The [site stylesheet](../assets/css/site.css) retains the source accent, ink and gray. Paper (`#fbfaf5`), section surface (`#eeefe7`), dark link (`#006a4b`), muted text (`#52615b`), divider (`#cbcec3`) and cover emphasis (`#b6e4cc`) are local adaptations. Navigation inherits its section's text color. Headings and prose use self-hosted Source Serif 4 (variable, SIL OFL), navigation and meta text use self-hosted Inter (variable, SIL OFL), and monospace labels use the system font. Latin-subset WOFF2 files live in `assets/fonts/`; Georgia and system sans are the fallbacks. The browser theme and card titles use the logo's deep blue `#082832`.
 
 [WCAG contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), calculated from linearized sRGB relative luminance, rounded to two decimals:
 
@@ -37,13 +37,13 @@ Use ink, dark link or muted text on light surfaces; use paper, accent or source 
 
 ## Artwork and reproduction
 
-**Hero credit:** Claire Fackler, CINMS, NOAA; NOAA/NOS/NMS/CINMS, National Marine Sanctuaries Media Library. *California sea lions in the kelp forest off San Miguel Island*, NOAA Photo Library `sanc0181`. The [Commons file record](https://commons.wikimedia.org/wiki/File:California_sea_lions_in_the_kelp_forest_off_San_Miguel_Island.jpg) identifies this as a US public-domain NOAA official-duty work and also records the [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) license from the [NOAA Flickr publication](https://www.flickr.com/photos/51647007@N08/5030208218/). The generator uses the [original JPEG](https://live.staticflickr.com/4089/5030208218_019fe7c27e_o.jpg), 3072 × 2304; the only edits are proportional resizing and JPEG recompression. No NOAA endorsement is implied.
+**Hero:** a pencil sketch of marine life (`assets/images/marinelife_banner_main.png`, 1024 × 1024) supplied by the publisher. The author portrait (`sponge_jc.jpg`) is the publisher's own photograph.
 
-From the workspace root, run `& .\_tools\make-home-images.ps1` in Windows PowerShell with network access and System.Drawing. The [generator](../_tools/make-home-images.ps1) is the editable source for the raster compositions; Georgia and Consolas are system fonts, not redistributed files. Generated assets are static and need no generator or network at site build time.
+From the repository root, run `& .\_tools\make-hero-images.ps1` in Windows PowerShell (System.Drawing, no network) to regenerate the hero JPEGs from the PNG source. Generated assets are static and need no generator at site build time.
 
 | Output | Decoded pixels | File bytes |
 |---|---:|---:|
-| [Mobile hero JPEG](../assets/images/san-miguel-small.jpg) | 720 × 540 | 33,879 |
-| [Large hero JPEG](../assets/images/san-miguel.jpg) | 1440 × 1080 | 126,356 |
+| [Mobile hero JPEG](../assets/images/marinelife-banner-small.jpg) | 640 × 640 | 112,377 |
+| [Large hero JPEG](../assets/images/marinelife-banner.jpg) | 1024 × 1024 | 338,078 |
 
 To regenerate only the branding, run `& .\_tools\make-brand-images.ps1` in Windows PowerShell. The [offline generator](../_tools/make-brand-images.ps1) uses the supplied transparent PNG for a 192 px Android icon, a padded 512 px maskable icon, a [1200 × 630 social card](../assets/images/brand/social.png), and an [opaque 3000 × 3000 podcast cover](../assets/images/brand/podcast-artwork-template.png). The cover is configured as show artwork; episode-specific images still take precedence. No public reuse license or podcast directory submission is implied.

@@ -13,3 +13,4 @@ footer:
   - { name: Blog feed, url: /feed.xml }
   - { name: Privacy, url: /privacy/ }
   - { name: Terms, url: /terms/ }
+  - { name: Disclaimer, url: /disclaimer/ }

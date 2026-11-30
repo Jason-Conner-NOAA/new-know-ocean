@@ -3,7 +3,7 @@ description: An independent field journal of applied marine science.
 lang: en
 url: http://localhost:4000
 baseurl: ""
-email:
+email: knowocean.org@gmail.com
 newsletter_url:
 
 permalink: /blog/:year/:month/:day/:title/
@@ -28,3 +28,4 @@ exclude:
   - README.md
   - docs
   - plan.md
+  - old

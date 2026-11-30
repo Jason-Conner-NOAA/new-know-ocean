@@ -25,6 +25,9 @@ normalize_whitespace -%}
 <title>{{ browser_title | escape }}</title>
 {% if summary != empty %}
 <meta name="description" content="{{ summary | escape }}">{% endif %}
+{% if site.data.podcast.advertise_feed %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.data.podcast.title | default: publication | escape }}"
+    href="{{ '/podcast/feed.xml' | relative_url }}">{% endif %}
 {% if page.noindex or page.url == '/404.html' %}
 <meta name="robots" content="noindex, follow">{% endif %}
 <link rel="canonical" href="{{ canonical | escape }}">
@@ -38,6 +41,7 @@ normalize_whitespace -%}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/brand/logo_180.png' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#082832">
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:site_name" content="{{ publication | escape }}">
@@ -63,7 +67,7 @@ normalize_whitespace -%}
 {% if summary != empty %}"description": {{ summary | jsonify }},{% endif %}
 {% if schema_type == 'BlogPosting' %}
 "headline": {{ headline | jsonify }},
-{% if author_name %}"author": {"@type": "Person", "name": {{ author_name | jsonify }}},{% endif %}
+{% if author_name %}{% assign author_profile = site.data.authors[page.author] %}"author": {"@type": "Person", "name": {{ author_name | jsonify }}, "url": {{ '/about/author/' | absolute_url | jsonify }}{% if author_profile.role %}, "jobTitle": {{ author_profile.role | jsonify }}{% endif %}{% if author_profile.links.size > 0 %}, "sameAs": {{ author_profile.links | map: 'url' | jsonify }}{% endif %}},{% endif %}
 {% elsif schema_type == 'PodcastEpisode' %}
 {% if page.episode_number %}"episodeNumber": {{ page.episode_number | jsonify }},{% endif %}
 {% if site.data.podcast.title %}"partOfSeries": {"@type": "PodcastSeries", "name": {{ site.data.podcast.title | jsonify
@@ -75,3 +79,19 @@ normalize_whitespace -%}
 }
 {%- endcapture -%}
 <script type="application/ld+json">{{ structured_data | replace: '<', '\u003c' }}</script>
+{%- if page.url == '/about/author/' -%}
+{%- assign person = site.data.authors['jason-conner'] -%}
+{%- capture person_data -%}
+{
+"@context": "https://schema.org",
+"@type": "Person",
+"name": {{ person.name | jsonify }},
+"url": {{ '/about/author/' | absolute_url | jsonify }},
+"jobTitle": {{ person.role | jsonify }},
+"description": {{ person.bio | strip | jsonify }},
+"knowsAbout": {{ person.knows_about | jsonify }}
+{% if person.links.size > 0 %},"sameAs": {{ person.links | map: 'url' | jsonify }}{% endif %}
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ person_data | replace: '<', '\u003c' }}</script>
+{%- endif -%}
