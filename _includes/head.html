@@ -42,7 +42,7 @@ normalize_whitespace -%}
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <meta name="theme-color" content="#082832">
 <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:site_name" content="{{ publication | escape }}">
 <meta property="og:title" content="{{ headline | escape }}">

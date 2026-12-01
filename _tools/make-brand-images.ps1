@@ -30,7 +30,8 @@ try {
     Write-Canvas 'social.png' 1200 630 { param($g)
         $g.DrawImage($logo, 38, 90, 450, 450)
         Draw-Label $g 'KnowOcean' 'Georgia' 104 $ink 476 190 680 146
-        Draw-Label $g 'A FIELD JOURNAL OF APPLIED MARINE SCIENCE' 'Consolas' 23 $teal 476 338 680 58
+        Draw-Label $g 'FROM ZOOPLANKTON TO CETACEANS' 'Consolas' 26 $teal 476 338 680 40
+        Draw-Label $g 'Observations from a Life at Sea' 'Georgia' 30 $ink 476 382 680 44
         $g.FillRectangle($teal, 0, 606, 1200, 24)
     }
     Write-Canvas 'podcast-artwork-template.png' 3000 3000 { param($g)

@@ -1,6 +1,6 @@
 # KnowOcean
 
-KnowOcean is a static field journal about applied marine science. Articles can be discovered by topic, author, tag or date; the audio companion adds episode pages, show notes and a separate podcast RSS feed. See the [podcast publishing guide](docs/PODCAST.md) for recording metadata and feed launch checks.
+KnowOcean is a static site of observations from a life at sea, from zooplankton to cetaceans. Articles can be discovered by topic, author, tag or date; the audio companion adds episode pages, show notes and a separate podcast RSS feed. See the [podcast publishing guide](docs/PODCAST.md) for recording metadata and feed launch checks. For day-to-day editing, see the [content guide](docs/CONTENT-GUIDE.md).
 
 ## Run locally
 
