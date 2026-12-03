@@ -80,7 +80,7 @@ When you change one of these, change all the places listed.
 | **Topics** | `_data/topics.yml`, plus the `categories:` in each post (names must match exactly). The home page, header topic bar and Explore read the file. |
 | **Navigation** | Header links come from `primary` in `_data/navigation.yml`. The footer links are the separate `footer` list in the same file. The **Search** link in the header is hard-coded in `_includes/header.html`. |
 | **Hero image** | The `<img>` in `index.html`. Source is `assets/images/marinelife_banner_main.png`; regenerate the web sizes with `_tools/make-hero-images.ps1`. If you swap artwork, update the `alt` text and `width`/`height`. |
-| **Logo / social card / podcast cover** | Edit `_tools/make-brand-images.ps1`, then run it (see "Images"). The browser icon is a separate hand-edited file, `assets/images/brand/compact-mark.svg`. |
+| **Logo / social card / podcast cover** | Edit `_tools/make-brand-images.ps1`, then run it (see "Images"). Replace the square master `assets/images/brand/logo.png`; the script derives the favicons, header image, app icons, share card and podcast cover from it. |
 | **Colours and fonts** | `:root` variables and `@font-face` at the top of `assets/css/site.css`; update `docs/brand.md`'s contrast table if you change colours. The theme colour in the page head and `site.webmanifest` is set separately (`#082832`). |
 
 ## Images
@@ -88,7 +88,7 @@ When you change one of these, change all the places listed.
 Run from the repository root in Windows PowerShell:
 
 - `& .\_tools\make-hero-images.ps1` resizes the home page sketch into `marinelife-banner.jpg` and `marinelife-banner-small.jpg`.
-- `& .\_tools\make-brand-images.ps1` regenerates the app icons, the 1200×630 share card and the podcast cover from the supplied logo, including the tagline and name text.
+- `& .\_tools\make-brand-images.ps1` regenerates the favicons, header logo, app icons, the 1200×630 share card and the podcast cover from the supplied logo, including the tagline and name text.
 
 Commit the regenerated PNG and JPEG files as well as the scripts. Social networks cache share cards, so a new card may not appear on old links right away.
 
