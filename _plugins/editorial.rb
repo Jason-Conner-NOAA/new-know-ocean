@@ -15,14 +15,15 @@ module KnowOcean
       blog = site.pages.find { |page| page.data['permalink'] == '/blog/' }
       paginate(blog, posts) if blog
 
-      topics = Array(site.data['topics']).to_h { |row| [row.fetch('name'), row['description']] }
-      site.data['editorial_categories'] = archives('category', site.categories, topics)
+      topic_rows = Array(site.data['topics']).to_h { |row| [row.fetch('name'), row] }
+      topics = topic_rows.transform_values { |row| row['description'] }
+      site.data['editorial_categories'] = archives('category', site.categories, topics, topic_rows)
       site.data['editorial_tags'] = archives('tag', site.tags, {})
     end
 
     private
 
-    def archives(kind, groups, descriptions)
+    def archives(kind, groups, descriptions, rows = {})
       used = {}
       (descriptions.keys + groups.keys.sort).uniq.to_h do |name|
         slug = Jekyll::Utils.slugify(name)
@@ -34,7 +35,8 @@ module KnowOcean
                  'description' => descriptions[name] }
         page = new_page(path, 'layout' => 'taxonomy', 'title' => name,
                         'description' => descriptions[name] || "Articles filed under #{name}.",
-                        'taxonomy_kind' => kind)
+                        'taxonomy_kind' => kind,
+                        'hero' => rows.dig(name, 'hero'), 'hero_alt' => rows.dig(name, 'hero_alt'))
         paginate(page, posts)
         [name, term]
       end

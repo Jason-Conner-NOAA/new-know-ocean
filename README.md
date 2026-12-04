@@ -20,7 +20,7 @@ Routes below are relative to the deployment root. On a project Pages site, prefi
 | Area | Routes | Contents |
 | --- | --- | --- |
 | Home | `/` | Featured article if selected, up to four other stories, topic index, latest episode and newsletter. |
-| Explore | `/explore/`, `/explore/topics/`, `/explore/authors/`, `/explore/archive/` | Discovery hub, category guide, contributor-byline index and combined article/episode chronology. |
+| Discovery | `/explore/topics/`, `/explore/authors/`, `/explore/archive/` | Category guide, contributor-byline index and combined article/episode chronology. |
 | Blog | `/blog/`, `/blog/archive/`, `/blog/categories/`, `/blog/tags/` | Newest-first listing, yearly archive and term directories. Individual articles use their post permalinks. |
 | Generated listings | `/blog/category/<slug>/`, `/blog/tag/<slug>/` | Category and tag archives. Blog and term listings append `page/2/`, `page/3/`, etc. as needed; page one stays at the base route. |
 | Podcast | `/podcast/`, `/podcast/episodes/`, `/podcast/guests/`, `/podcast/about/`, `/podcast/subscribe/` | Featured episode, archive, guest index, show description and subscription options. Episode links use the collection documents’ permalinks. |

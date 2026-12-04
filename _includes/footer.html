@@ -1,7 +1,7 @@
 <footer class="footer">
     <div class="wrap">
-        <p><strong>{{ site.title | default: 'KnowOcean' | escape }}</strong>{% if site.description %}<br>{{
-            site.description | escape }}{% endif %}</p>
+        <p><strong class="footer-title">{{ site.title | default: 'KnowOcean' | escape }}</strong>{% if site.description %}<br><em class="footer-tagline">{{
+            site.description | escape }}</em>{% endif %}</p>
         <nav aria-label="Footer">{% for item in site.data.navigation.footer %}
             <a href="{{ item.url | relative_url | escape }}">{{ item.name | escape }}</a>
             {% endfor %}

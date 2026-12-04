@@ -1,9 +1,10 @@
 ---
 layout: page
 title: About the author
-eyebrow: About
 description: Jason Conner, fisheries biologist at NOAA's Alaska Fisheries Science Center and writer of KnowOcean.
 permalink: /about/author/
+hero: /assets/images/sponge_jc.jpg
+hero_alt: Jason Conner scuba diving over a coral reef, holding a camera.
 ---
 <div class="prose">
     <blockquote><p><em>I must down to the seas again</em></p></blockquote>
@@ -15,7 +16,7 @@ permalink: /about/author/
     {% assign profile_count = profile_count | plus: 1 %}
     <section>
         <h2>{{ name | escape }}</h2>
-        {% if author.photo %}<figure class="portrait"><img src="{{ author.photo | relative_url }}" width="960" height="720" alt="{{ author.photo_alt | escape }}"></figure>{% endif %}
+        {% if author.photo and author.photo != page.hero %}<figure class="portrait"><img src="{{ author.photo | relative_url }}" width="960" height="720" alt="{{ author.photo_alt | escape }}"></figure>{% endif %}
         {% if author.role %}<p><em>{{ author.role | escape }}</em></p>{% endif %}
         <p>{{ author.bio | strip | default: 'A biography has not yet been published.' | escape }}</p>
         {% if author.background %}<p>{{ author.background | strip | escape }}</p>{% endif %}

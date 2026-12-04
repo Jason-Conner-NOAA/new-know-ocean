@@ -12,7 +12,7 @@ How to change what's on each page, and which changes have to be made in more tha
 | **Blog** `/blog/` | Add Markdown files in `_posts/` | The listing, yearly archive, category pages and tag pages are generated. Don't hand-edit them. |
 | **An article** | `_posts/YYYY-MM-DD-short-title.md` | See "Add an article" below. |
 | **Podcast** `/podcast/` and its sub-pages | `_data/podcast.yml` for show details, `_episodes/<slug>.md` for episodes | Intro text on `/podcast/` comes from `podcast.yml` `description`. `/podcast/about/` shows `description` plus `about`. Platform buttons come from `platforms`. |
-| **Explore** `/explore/` and its sub-pages | Nothing to write | Lists topics (`_data/topics.yml`), authors (`_data/authors.yml`) and the combined archive automatically. Intro text is in `pages/explore*.html`. |
+| **Explore sub-pages** `/explore/topics/`, `/explore/authors/`, `/explore/archive/` | Nothing to write | Lists topics (`_data/topics.yml`), authors (`_data/authors.yml`) and the combined archive automatically. Intro text is in `pages/explore*.html`. |
 | **About** `/about/` | `pages/about.html` | |
 | **Mission** `/about/mission/` | `pages/about-mission.html` | |
 | **Editorial approach** `/about/editorial-approach/` | `pages/about-editorial-approach.html` | |

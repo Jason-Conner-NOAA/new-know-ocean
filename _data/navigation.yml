@@ -1,8 +1,8 @@
 primary:
   - { name: Home, url: / }
-  - { name: Explore, url: /explore/ }
   - { name: Blog, url: /blog/ }
   - { name: Podcast, url: /podcast/ }
+  - { name: Learning, url: /learning/ }
   - { name: About, url: /about/ }
   - { name: Contact, url: /contact/ }
 footer:
