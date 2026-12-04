@@ -36,7 +36,8 @@ module KnowOcean
         page = new_page(path, 'layout' => 'taxonomy', 'title' => name,
                         'description' => descriptions[name] || "Articles filed under #{name}.",
                         'taxonomy_kind' => kind,
-                        'hero' => rows.dig(name, 'hero'), 'hero_alt' => rows.dig(name, 'hero_alt'))
+                        'hero' => rows.dig(name, 'hero'), 'hero_alt' => rows.dig(name, 'hero_alt'),
+                        'hero_position' => rows.dig(name, 'hero_position'))
         paginate(page, posts)
         [name, term]
       end

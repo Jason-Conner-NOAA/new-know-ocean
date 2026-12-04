@@ -9,7 +9,7 @@ layout: default
     </div>
     {% if page.hero %}
     <figure class="plate">
-        <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | escape }}" fetchpriority="high">
+        <img src="{{ page.hero | relative_url }}" alt="{{ page.hero_alt | escape }}" fetchpriority="high"{% if page.hero_position %} style="object-position: {{ page.hero_position | escape }}"{% endif %}>
     </figure>
     {% endif %}
 </header>

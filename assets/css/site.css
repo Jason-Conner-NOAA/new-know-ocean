@@ -673,7 +673,7 @@ a[aria-current='page'] {
 
 .page-head.has-hero {
     display: grid;
-    grid-template-columns: minmax(0, .87fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
     padding: 0;
 }
 
@@ -683,11 +683,15 @@ a[aria-current='page'] {
 }
 
 .page-head.has-hero .plate img {
-    aspect-ratio: 1.2;
+    aspect-ratio: 2;
 }
 
 @media (max-width: 48rem) {
     .page-head.has-hero {
         grid-template-columns: 1fr;
+    }
+
+    .page-head.has-hero .plate img {
+        aspect-ratio: 1.6;
     }
 }
